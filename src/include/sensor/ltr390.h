@@ -118,7 +118,7 @@ typedef enum {
     LTR390_RES_13BIT = (5 << 4)
 } ltr390_Resolution_t;
 
-#define LTR390_DEFAULT_RESOLUTION LTR390_RES_18BIT_VALUE
+#define LTR390_DEFAULT_RESOLUTION LTR390_RES_18BIT
 
 typedef enum {
     LTR390_RES_20BIT_VALUE = 20,
@@ -141,14 +141,14 @@ typedef enum {
 } ltr390_IntegrationTime_t;
 
 typedef enum {
-    LTR390_MEAS_RATE_25MS = 0,
-    LTR390_MEAS_RATE_50MS = 1,
-    LTR390_MEAS_RATE_100MS = 2,
-    LTR390_MEAS_RATE_200MS = 3,
-    LTR390_MEAS_RATE_500MS = 4,
-    LTR390_MEAS_RATE_1000MS = 5,
-    LTR390_MEAS_RATE_2000MS = 6,
-    LTR390_MEAS_RATE_2000MS_ALT = 7
+    LTR390_MEAS_RATE_25MS = 0U,
+    LTR390_MEAS_RATE_50MS = 1U,
+    LTR390_MEAS_RATE_100MS = 2U,
+    LTR390_MEAS_RATE_200MS = 3U,
+    LTR390_MEAS_RATE_500MS = 4U,
+    LTR390_MEAS_RATE_1000MS = 5U,
+    LTR390_MEAS_RATE_2000MS = 6U,
+    LTR390_MEAS_RATE_2000MS_ALT = 7U
 } ltr390_MeasRate_t;
 
 #define LTR390_DEFAULT_MEAS_RATE LTR390_MEAS_RATE_100MS
@@ -189,11 +189,12 @@ typedef struct {
 typedef struct {
     i2c_inst_t *i2c;
     uint8_t i2cAddress;
+    uint32_t baudrate;
     ltr390_Config_t config;
 } ltr390_t;
 
 bool ltr390_init_struct(ltr390_t *ltr390, i2c_inst_t *i2c, uint8_t i2cAddress,
-                        ltr390_Config_t *config, float wfac, bool check);
+                        uint32_t baudrate, ltr390_Config_t *config, bool check);
 
 bool ltr390_soft_reset(ltr390_t *ltr390);
 
@@ -239,7 +240,7 @@ bool ltr390_read_int_lux(const ltr390_t *ltr390, ltr390_Threshold_t thresReg, fl
 bool ltr390_set_int_uvi(const ltr390_t *ltr390, ltr390_Threshold_t thresReg, float uvi);
 bool ltr390_read_int_uvi(const ltr390_t *ltr390, ltr390_Threshold_t thresReg, float *uvi);
 /* LOW LEVEL */
-bool ltr390_write_register(const ltr390_t *ltr390, uint8_t reg, uint8_t data);
+bool ltr390_write_register(const ltr390_t *ltr390, uint8_t reg, uint8_t data, bool nostop);
 bool ltr390_read_register(const ltr390_t *ltr390, uint8_t reg, uint8_t *data);
 
 bool ltr390_write_20bits_reg(const ltr390_t *ltr390, uint8_t startReg, uint32_t data);
