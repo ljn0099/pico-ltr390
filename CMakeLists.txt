@@ -9,8 +9,6 @@ project(pico_ltr390 C CXX ASM)
 
 pico_sdk_init()
 
-add_subdirectory("examples")
-
 set(TARGET_GROUP test CACHE STRING "Group to build")
 if(TARGET_GROUP STREQUAL production)
     add_subdirectory("src")
@@ -20,6 +18,7 @@ elseif(TARGET_GROUP STREQUAL test)
     add_subdirectory("src")
     add_subdirectory("external")
     add_subdirectory("test")
+    add_subdirectory("examples")
 else()
     message(FATAL_ERROR "Given TARGET_GROUP unknown")
 endif()
