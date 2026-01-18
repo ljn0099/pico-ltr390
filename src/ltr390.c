@@ -536,7 +536,7 @@ bool ltr390_write_20bits_reg(const ltr390_t *ltr390, uint8_t startReg, uint32_t 
     return true;
 }
 
-static inline ltr390_IntegrationTime_t ltr390_get_integration_time(ltr390_Resolution_t resolution) {
+extern inline ltr390_IntegrationTime_t ltr390_get_integration_time(ltr390_Resolution_t resolution) {
     switch (resolution) {
         case LTR390_RES_20BIT:
             return LTR390_RES_20BIT_INT_TIME_US;
@@ -555,7 +555,7 @@ static inline ltr390_IntegrationTime_t ltr390_get_integration_time(ltr390_Resolu
     }
 }
 
-static inline ltr390_GainValue_t ltr390_get_gain_value(ltr390_Gain_t gain) {
+extern inline ltr390_GainValue_t ltr390_get_gain_value(ltr390_Gain_t gain) {
     switch (gain) {
         case LTR390_GAIN_1:
             return LTR390_GAIN_1_VALUE;
@@ -572,7 +572,7 @@ static inline ltr390_GainValue_t ltr390_get_gain_value(ltr390_Gain_t gain) {
     }
 }
 
-static inline ltr390_ResolutionValue_t ltr390_get_res_value(ltr390_Resolution_t resolution) {
+extern inline ltr390_ResolutionValue_t ltr390_get_res_value(ltr390_Resolution_t resolution) {
     switch (resolution) {
         case LTR390_RES_20BIT:
             return LTR390_RES_20BIT_VALUE;
@@ -591,7 +591,7 @@ static inline ltr390_ResolutionValue_t ltr390_get_res_value(ltr390_Resolution_t 
     }
 }
 
-static inline float ltr390_calculate_lux(uint32_t als, ltr390_Resolution_t res,
+extern inline float ltr390_calculate_lux(uint32_t als, ltr390_Resolution_t res,
                                          ltr390_Gain_t gain, float wfac) {
 
     float intTime = (float)ltr390_get_integration_time(res) / LTR390_INT_TIME_DIVISOR;
@@ -607,7 +607,7 @@ static inline float ltr390_calculate_lux(uint32_t als, ltr390_Resolution_t res,
 }
 
 // Formula from the datasheet sections 7.1
-static inline uint32_t ltr390_calculate_als(float lux, ltr390_Resolution_t res,
+extern inline uint32_t ltr390_calculate_als(float lux, ltr390_Resolution_t res,
                                             ltr390_Gain_t gain, float wfac) {
 
     float intTime = (float)ltr390_get_integration_time(res) / LTR390_INT_TIME_DIVISOR;
@@ -623,7 +623,7 @@ static inline uint32_t ltr390_calculate_als(float lux, ltr390_Resolution_t res,
 }
 
 // Formula from https://github.com/adafruit/Adafruit_CircuitPython_LTR390
-static inline float ltr390_calculate_uvi(uint32_t uvs, ltr390_Resolution_t res, ltr390_Gain_t gain,
+extern inline float ltr390_calculate_uvi(uint32_t uvs, ltr390_Resolution_t res, ltr390_Gain_t gain,
                                          float wfac) {
 
     ltr390_ResolutionValue_t resValue = ltr390_get_res_value(res);
@@ -639,7 +639,7 @@ static inline float ltr390_calculate_uvi(uint32_t uvs, ltr390_Resolution_t res, 
     return ((float)uvs * wfac) / ((float)gainValue * (1 << resValue) * LTR390_UVI_CONST);
 }
 
-static inline uint32_t ltr390_calculate_uvs(float uvi, ltr390_Resolution_t res, ltr390_Gain_t gain,
+extern inline uint32_t ltr390_calculate_uvs(float uvi, ltr390_Resolution_t res, ltr390_Gain_t gain,
                                             float wfac) {
 
     ltr390_ResolutionValue_t resValue = ltr390_get_res_value(res);

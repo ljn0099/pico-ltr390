@@ -246,16 +246,16 @@ bool ltr390_read_register(const ltr390_t *ltr390, uint8_t reg, uint8_t *data);
 bool ltr390_write_20bits_reg(const ltr390_t *ltr390, uint8_t startReg, uint32_t data);
 bool ltr390_read_20bits_reg(const ltr390_t *ltr390, uint8_t startReg, uint32_t *data);
 
-static inline ltr390_IntegrationTime_t ltr390_get_integration_time(ltr390_Resolution_t resolution);
-static inline ltr390_GainValue_t ltr390_get_gain_value(ltr390_Gain_t gain);
-static inline ltr390_ResolutionValue_t ltr390_get_res_value(ltr390_Resolution_t resolution);
+ltr390_IntegrationTime_t ltr390_get_integration_time(ltr390_Resolution_t resolution);
+ltr390_GainValue_t ltr390_get_gain_value(ltr390_Gain_t gain);
+ltr390_ResolutionValue_t ltr390_get_res_value(ltr390_Resolution_t resolution);
 
-static inline float ltr390_calculate_lux(uint32_t als, ltr390_Resolution_t res,
+float ltr390_calculate_lux(uint32_t als, ltr390_Resolution_t res,
                                          ltr390_Gain_t gain, float wfac);
-static inline uint32_t ltr390_calculate_als(float lux, ltr390_Resolution_t res,
+uint32_t ltr390_calculate_als(float lux, ltr390_Resolution_t res,
                                          ltr390_Gain_t gain, float wfac);
-static inline float ltr390_calculate_uvi(uint32_t uvs, ltr390_Resolution_t res, ltr390_Gain_t gain,
+float ltr390_calculate_uvi(uint32_t uvs, ltr390_Resolution_t res, ltr390_Gain_t gain,
                                          float wfac);
-static inline uint32_t ltr390_calculate_uvs(float uvi, ltr390_Resolution_t res, ltr390_Gain_t gain,
+uint32_t ltr390_calculate_uvs(float uvi, ltr390_Resolution_t res, ltr390_Gain_t gain,
                                          float wfac);
 #endif
