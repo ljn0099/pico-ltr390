@@ -250,9 +250,9 @@ static inline ltr390_IntegrationTime_t ltr390_get_integration_time(ltr390_Resolu
 static inline ltr390_GainValue_t ltr390_get_gain_value(ltr390_Gain_t gain);
 static inline ltr390_ResolutionValue_t ltr390_get_res_value(ltr390_Resolution_t resolution);
 
-static inline float ltr390_calculate_lux(uint32_t als, ltr390_ResolutionValue_t res,
+static inline float ltr390_calculate_lux(uint32_t als, ltr390_Resolution_t res,
                                          ltr390_Gain_t gain, float wfac);
-static inline uint32_t ltr390_calculate_als(float lux, ltr390_ResolutionValue_t res,
+static inline uint32_t ltr390_calculate_als(float lux, ltr390_Resolution_t res,
                                          ltr390_Gain_t gain, float wfac);
 static inline float ltr390_calculate_uvi(uint32_t uvs, ltr390_Resolution_t res, ltr390_Gain_t gain,
                                          float wfac);
